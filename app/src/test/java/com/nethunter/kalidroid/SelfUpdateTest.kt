@@ -20,7 +20,7 @@ class SelfUpdateTest {
               "commit": "930ad6fca68d2928a8d4dd4c4611a7917cd17433",
               "sha256": "${validSha256.uppercase()}",
               "size": 7299828,
-              "url": "https://github.com/kimocoder/kalidroid-downloader/releases/download/latest/kalidroid.apk"
+              "url": "https://github.com/${SelfUpdate.GITHUB_REPOSITORY}/releases/download/latest/kalidroid.apk"
             }
             """.trimIndent()
         )
@@ -28,7 +28,7 @@ class SelfUpdateTest {
         assertEquals(42L, info!!.versionCode)
         assertEquals(validSha256, info.sha256)
         assertEquals(
-            "https://github.com/kimocoder/kalidroid-downloader/releases/download/latest/kalidroid.apk",
+            "https://github.com/${SelfUpdate.GITHUB_REPOSITORY}/releases/download/latest/kalidroid.apk",
             info.url
         )
     }
@@ -36,9 +36,16 @@ class SelfUpdateTest {
     @Test
     fun parseUpdateInfo_rejectsInvalidManifests() {
         val url = "https://example.com/kalidroid.apk"
+        val wrongRepositoryUrl =
+            "https://github.com/kimocoder/kalidroid-downloader/releases/download/latest/kalidroid.apk"
         assertNull(SelfUpdate.parseUpdateInfo("not json"))
         assertNull(SelfUpdate.parseUpdateInfo("""{"url":"$url","sha256":"$validSha256"}"""))
         assertNull(SelfUpdate.parseUpdateInfo("""{"versionCode":0,"url":"$url","sha256":"$validSha256"}"""))
+        assertNull(
+            SelfUpdate.parseUpdateInfo(
+                """{"versionCode":5,"url":"$wrongRepositoryUrl","sha256":"$validSha256"}"""
+            )
+        )
         assertNull(
             SelfUpdate.parseUpdateInfo(
                 """{"versionCode":5,"url":"http://example.com/kalidroid.apk","sha256":"$validSha256"}"""

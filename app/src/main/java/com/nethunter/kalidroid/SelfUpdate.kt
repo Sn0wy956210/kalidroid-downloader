@@ -19,9 +19,13 @@ internal data class UpdateInfo(
 internal class SelfUpdate(context: Context) {
 
     companion object {
+        internal const val GITHUB_REPOSITORY = "Sn0wy956210/kalidroid-downloader"
+        private const val TRUSTED_RELEASE_URL_PREFIX =
+            "https://github.com/" + GITHUB_REPOSITORY + "/releases/download/"
+
         // Published by CI next to the rolling APK: {"versionCode", "url", "sha256", ...}
         private const val MANIFEST_URL =
-            "https://github.com/kimocoder/kalidroid-downloader/releases/download/latest/version.json"
+            TRUSTED_RELEASE_URL_PREFIX + "latest/version.json"
         private const val PREFS = "self_update"
         private const val SNOOZE_MS = 24 * 60 * 60 * 1000L
 
@@ -33,6 +37,7 @@ internal class SelfUpdate(context: Context) {
 
             if (versionCode <= 0L) return null
             if (!url.startsWith("https://")) return null
+            if (!url.startsWith(TRUSTED_RELEASE_URL_PREFIX)) return null
             if (sha256.length != 64 || !sha256.all { it.isDigit() || it in 'a'..'f' }) return null
             return UpdateInfo(versionCode, url, sha256)
         }
