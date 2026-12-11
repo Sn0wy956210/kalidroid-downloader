@@ -20,8 +20,8 @@ internal class SelfUpdate(context: Context) {
 
     companion object {
         // Published by CI next to the rolling APK: {"versionCode", "url", "sha256", ...}
-        private const val MANIFEST_URL =
-            "https://github.com/kimocoder/kalidroid-downloader/releases/download/latest/version.json"
+        internal const val MANIFEST_URL =
+            "https://github.com/Sn0wy956210/kalidroid-downloader/releases/download/latest/version.json"
         private const val PREFS = "self_update"
         private const val SNOOZE_MS = 24 * 60 * 60 * 1000L
 
