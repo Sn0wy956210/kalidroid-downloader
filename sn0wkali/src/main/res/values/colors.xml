@@ -1,0 +1,10 @@
+<resources>
+    <color name="snow_bg">#0B1017</color>
+    <color name="snow_panel">#111A24</color>
+    <color name="snow_panel_light">#172331</color>
+    <color name="snow_blue">#66C7F4</color>
+    <color name="snow_cyan">#8BE9FD</color>
+    <color name="snow_text">#E8F1F7</color>
+    <color name="snow_muted">#91A4B3</color>
+    <color name="snow_green">#78D6A3</color>
+</resources>
