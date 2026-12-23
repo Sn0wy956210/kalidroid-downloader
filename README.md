@@ -7,6 +7,20 @@ GitHub releases.
 
 Requires Android 8.0 (API 26) or newer.
 
+## Sn0w-Kali app preview
+
+The separate `:sn0wkali` Android application module is an early UI prototype for the
+Sn0w-Kali project. It includes dashboard, terminal-preview, tools, downloads, and device
+screens, plus a shortcut that opens Kali NetHunter when it is installed. The terminal,
+Linux environment setup, and package/download management are not implemented yet; the UI
+labels these features as unavailable rather than simulating execution.
+
+Build its debug APK with:
+
+```sh
+./gradlew :sn0wkali:assembleDebug
+```
+
 ## How it works
 
 1. **Download.** Tapping *Download & Setup* hands the file to Android's

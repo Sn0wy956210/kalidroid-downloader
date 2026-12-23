@@ -1,0 +1,14 @@
+<resources>
+    <style name="Theme.SnowKali" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/snow_blue</item>
+        <item name="colorPrimaryVariant">@color/snow_blue</item>
+        <item name="colorOnPrimary">@color/snow_bg</item>
+        <item name="colorSecondary">@color/snow_cyan</item>
+        <item name="colorSecondaryVariant">@color/snow_cyan</item>
+        <item name="colorOnSecondary">@color/snow_bg</item>
+        <item name="android:windowBackground">@color/snow_bg</item>
+        <item name="android:statusBarColor">@color/snow_bg</item>
+        <item name="android:navigationBarColor">@color/snow_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

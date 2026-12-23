@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "kalidroid"
-include(":app")
+include(":app", ":sn0wkali")
